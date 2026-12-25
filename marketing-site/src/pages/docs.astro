@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CodeBlock from '../components/CodeBlock.astro';
-import { CURRENT, docUrl, BOARDS } from '../data/product';
+import { CURRENT, REPO_URL, docUrl, BOARDS } from '../data/product';
 import { href } from '../lib/site';
 import { breadcrumbLd } from '../lib/structured-data';
 
@@ -54,8 +54,8 @@ const commands = [
 
     <article class="prose doc">
       <h2 id="quick-start">Quick start</h2>
-      <p>You need Node.js 24 or newer and npm 11. Download the <a href={href('/download/')}>release archive</a>, check it, then:</p>
-      <CodeBlock label="Install and start" lines={[`tar -xzf reboundops-${CURRENT.version}.tar.gz`, `cd reboundops-${CURRENT.version}`, 'npm ci --omit=dev --omit=optional --ignore-scripts', 'npm start']} />
+      <p>You need Node.js 24 or newer and npm 11. See the <a href={href('/download/')}>source download and installation guide</a>.</p>
+      <CodeBlock label="Install and start" lines={[`git clone ${REPO_URL}.git`, 'cd rebound-ops', 'npm ci', 'npm run build', 'npm start']} />
       <p>Open <code>http://127.0.0.1:4175</code>. Stop with <kbd>Ctrl</kbd>+<kbd>C</kbd>.</p>
 
       <h2 id="configuration">Configuration</h2>

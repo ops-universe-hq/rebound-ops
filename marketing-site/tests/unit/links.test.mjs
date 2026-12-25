@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { pages, page, resolvePath, SITE_URL, BASE } from './_lib.mjs';
 
 const ALLOWED_HOSTS = new Set(['github.com', 'ollama.com', 'opensource.org']);
-const REPO = '/AnkitParekh007/rebound-ops';
+const REPO = '/ops-universe-hq/rebound-ops';
 const external = new Set();
 
 test('internal links and fragments resolve', () => {

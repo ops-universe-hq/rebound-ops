@@ -24,7 +24,7 @@ const src = (p: string) => href(`/screenshots/${p}`);
   {captured ? (
     <div class="wrap-wide gallery-wrap" data-gallery>
       <p class="provenance small muted">
-        Captured from <a href={`${REPO_URL}/releases/tag/${SCREENSHOTS.source!.tag}`}>{SCREENSHOTS.source!.tag}</a>
+        Captured from <a href={`${REPO_URL}/blob/main/CHANGELOG.md`}>{SCREENSHOTS.source!.tag}</a>
         (commit <code>{SCREENSHOTS.source!.commit}</code>) on {SCREENSHOTS.source!.capturedAt.slice(0, 10)} with {SCREENSHOTS.source!.browser}. Data: {SCREENSHOTS.source!.dataset}.
       </p>
       <fieldset class="seg">

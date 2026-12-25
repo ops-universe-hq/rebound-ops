@@ -6,9 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/github/license/jobs-universe/rebound-ops?color=a8380f"></a>
-  <a href="https://github.com/jobs-universe/rebound-ops/releases/tag/v0.2.0"><img alt="Latest release (pre-release)" src="https://img.shields.io/github/v/release/jobs-universe/rebound-ops?include_prereleases&amp;label=release&amp;color=a8380f"></a>
-  <a href="https://github.com/jobs-universe/rebound-ops/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI status on main" src="https://github.com/jobs-universe/rebound-ops/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/github/license/ops-universe-hq/rebound-ops?color=a8380f"></a>
+  <a href="https://rebound-ops.org/">Website</a> · <a href="https://rebound-ops.org/preview/">Product preview</a>
   <img alt="Node.js 24 or newer" src="https://img.shields.io/badge/node-%E2%89%A5%2024-1e2430">
 </p>
 
@@ -16,7 +15,7 @@
 
 **An open-source, local-first job search assistant.** Capture postings, see where every detail came from, assess fit honestly, tailor your resume and cover letter from facts you have verified, and track applications and follow-ups. Everything runs on your own computer. There is no account, and AI is optional.
 
-> **Status: [v0.2.0 is published as a pre-release](https://github.com/jobs-universe/rebound-ops/releases/tag/v0.2.0)** (tag `v0.2.0`, built by CI, with SBOM, third-party notices and `SHA256SUMS`). It is early software. Read the [known limitations](#known-limitations) before relying on it.
+> **Status: v0.2.0 developer preview.** Build from source using the [setup instructions](#install-in-about-a-minute). Read the [known limitations](#known-limitations) before relying on it.
 
 ## Why ReboundOps
 
@@ -71,30 +70,17 @@ flowchart LR
 
 You need **Node.js 24 or newer** and npm 11 (bundled with Node 24).
 
-**From the v0.2.0 release archive** (recommended):
-
-1. Download `reboundops-0.2.0.tar.gz` and `SHA256SUMS` from the [v0.2.0 release](https://github.com/jobs-universe/rebound-ops/releases/tag/v0.2.0).
-2. Run:
-
-```bash
-shasum -a 256 -c SHA256SUMS --ignore-missing
-tar -xzf reboundops-0.2.0.tar.gz
-cd reboundops-0.2.0
-npm ci --omit=dev --omit=optional --ignore-scripts
-npm start
-```
-
-Then open <http://127.0.0.1:4175>. Stop with `Ctrl+C`. Your data is stored in `~/.reboundops` unless you set `REBOUND_DATA_DIR`. To upgrade from v0.1.0, back up first and start v0.2.0 on the same data folder: see [docs/INSTALL.md](docs/INSTALL.md).
-
 **From source:**
 
 ```bash
-git clone https://github.com/jobs-universe/rebound-ops.git
+git clone https://github.com/ops-universe-hq/rebound-ops.git
 cd rebound-ops
 npm ci
 npm run build
 npm start
 ```
+
+Open <http://127.0.0.1:4175>. Stop with `Ctrl+C`. Back up existing data before upgrading. See [INSTALL.md](docs/INSTALL.md).
 
 ## Platforms and prerequisites
 
@@ -194,11 +180,11 @@ npm run lint && npm run typecheck && npm test
 
 The full script reference is in [CONTRIBUTING.md](CONTRIBUTING.md#scripts).
 
-The [Wiki](https://github.com/jobs-universe/rebound-ops/wiki) has the same guides, generated from these files, plus an [FAQ](https://github.com/jobs-universe/rebound-ops/wiki/FAQ) and a [Privacy and AI](https://github.com/jobs-universe/rebound-ops/wiki/Privacy-and-AI) overview.
+[FAQ](https://rebound-ops.org/faq/) · [Privacy and AI](https://rebound-ops.org/privacy/)
 
 ## Support
 
-Ask questions and share ideas in [Discussions](https://github.com/jobs-universe/rebound-ops/discussions), and report bugs through the [issue forms](https://github.com/jobs-universe/rebound-ops/issues/new/choose). [SUPPORT.md](SUPPORT.md) lists every channel. ReboundOps is maintained by one person in their own time, and there is no paid support.
+Report problems in [GitHub Issues](https://github.com/ops-universe-hq/rebound-ops/issues). [SUPPORT.md](SUPPORT.md) lists every channel. ReboundOps is maintained by one person in their own time, and there is no paid support.
 
 ## Licence
 

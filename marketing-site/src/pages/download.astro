@@ -1,18 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import CodeBlock from '../components/CodeBlock.astro';
-import { CURRENT, REQUIREMENTS, PLATFORMS, assetUrl, REPO_URL, docUrl } from '../data/product';
+import { CURRENT, REQUIREMENTS, PLATFORMS, SOURCE_ZIP, REPO_URL, docUrl } from '../data/product';
 import { href } from '../lib/site';
 import { softwareApplication, breadcrumbLd } from '../lib/structured-data';
 
-const kb = (n: number) => (n >= 1024 ? `${(n / 1024).toFixed(n >= 102_400 ? 0 : 1)} KB` : `${n} bytes`);
 const tone: Record<string, string> = { verified: 'ok', ci: 'tide', expected: 'warn', untested: 'bad' };
 const toneLabel: Record<string, string> = { verified: 'Verified', ci: 'Tested in CI', expected: 'Expected, not tested', untested: 'Not tested' };
-const archive = `reboundops-${CURRENT.version}.tar.gz`;
 ---
 <Base
   title="Download and install"
-  description={`Download ReboundOps ${CURRENT.version}: a Node.js release archive with a prebuilt web app. Verify the checksum, install with npm and open it in your browser. Requires Node.js 24.`}
+  description="Download the ReboundOps source code and build the job search workspace locally with Node.js 24 and npm."
   path="/download/"
   og="download"
   jsonLd={[softwareApplication(Astro.site), breadcrumbLd(Astro.site, [{ name: 'Home', path: '/' }, { name: 'Download', path: '/download/' }])]}
@@ -21,18 +19,11 @@ const archive = `reboundops-${CURRENT.version}.tar.gz`;
     <div>
       <p class="eyebrow">Download · {CURRENT.channel}</p>
       <h1>ReboundOps {CURRENT.version}</h1>
-      <p class="lede">A source archive with the web app already built. You install its libraries with npm, start it, and use it in your browser at <code>127.0.0.1</code>. There is no native installer or desktop app.</p>
+      <p class="lede">Download the source code and build the web app on your computer. The ZIP does not include a compiled app.</p>
     </div>
     <div class="dl-card">
-      <a class="btn btn-primary big" href={assetUrl(archive)}>
-        <span class="dl-ico" aria-hidden="true">↓</span> Download {archive}
-      </a>
-      <p class="small muted">{kb(CURRENT.assets[0].bytes)} · released {CURRENT.date} · <a href={CURRENT.releaseUrl}>release notes</a></p>
-      <ul class="assets" role="list">
-        {CURRENT.assets.slice(1).map((a) => (
-          <li><a href={assetUrl(a.name)}><code>{a.name}</code></a> <span class="muted small">{a.what} · {kb(a.bytes)}</span></li>
-        ))}
-      </ul>
+      <a class="btn btn-primary big" href={SOURCE_ZIP}>Download source ZIP</a>
+      <p class="small muted"><a href={REPO_URL}>View source on GitHub</a></p>
     </div>
   </header>
 
@@ -62,19 +53,17 @@ const archive = `reboundops-${CURRENT.version}.tar.gz`;
     <h2 id="steps-h">Install in four steps</h2>
     <ol class="steps" role="list">
       <li data-reveal>
-        <h3>Download the files</h3>
-        <p>Get all four files from the <a href={CURRENT.releaseUrl}>v{CURRENT.version} release</a> into one folder: <code>{archive}</code>, <code>SHA256SUMS</code>, <code>THIRD_PARTY_NOTICES.txt</code> and the <code>.sbom.json</code>.</p>
+        <h3>Download the source</h3>
+        <p>Save the <a href={SOURCE_ZIP}>main branch ZIP</a> and extract it.</p>
       </li>
       <li data-reveal>
-        <h3>Check the archive</h3>
-        <p>In the folder where you saved both files:</p>
-        <CodeBlock label="Verify the checksum" lines={['shasum -a 256 -c SHA256SUMS']} />
-        <p class="small muted">On Linux, <code>sha256sum -c SHA256SUMS</code> does the same. Every line must say OK.</p>
+        <h3>Install dependencies</h3>
+        <p>Open a terminal in the extracted rebound-ops-main folder.</p>
+        <CodeBlock label="Install dependencies" lines={['npm ci']} />
       </li>
       <li data-reveal>
-        <h3>Unpack and install the runtime libraries</h3>
-        <CodeBlock label="Unpack and install" lines={[`tar -xzf ${archive}`, `cd reboundops-${CURRENT.version}`, 'npm ci --omit=dev --omit=optional --ignore-scripts']} />
-        <p class="small muted">No build tools and no install scripts are needed. This is the only step that needs the network.</p>
+        <h3>Build the app</h3>
+        <CodeBlock label="Build" lines={['npm run build']} />
       </li>
       <li data-reveal>
         <h3>Start it and open your browser</h3>
@@ -90,7 +79,7 @@ const archive = `reboundops-${CURRENT.version}.tar.gz`;
       <p>Stop 0.1.0, install {CURRENT.version} as above and start it with the same data folder. The database migrates from schema 3 to 4 on first start; the migration only adds columns and tables. Downloading a backup first is recommended. Fit scores can change because assessments use the new rubric.</p>
     </section>
     <section class="block" aria-labelledby="src-h" data-reveal style="--i:1">
-      <h2 id="src-h">Build from source instead</h2>
+      <h2 id="src-h">Clone with Git instead</h2>
       <CodeBlock label="Build from a clone" lines={[`git clone ${REPO_URL}.git`, 'cd rebound-ops', 'npm ci', 'npm run build', 'npm start']} />
       <p class="small muted">See <a href={docUrl('docs/INSTALL.md')}>INSTALL.md</a> and the <a href={href('/docs/')}>documentation</a>.</p>
     </section>

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import NetworkDemo from '../components/demos/NetworkDemo.astro';
 import AiDemo from '../components/demos/AiDemo.astro';
-import { LICENCE, REPO_URL, docUrl, CURRENT, assetUrl } from '../data/product';
+import { LICENCE, REPO_URL, docUrl, CURRENT } from '../data/product';
 import { breadcrumbLd } from '../lib/structured-data';
 ---
 <Base
@@ -72,9 +72,8 @@ import { breadcrumbLd } from '../lib/structured-data';
       <div class="prose">
         <p>ReboundOps is released under the <a href={docUrl('LICENSE')}>{LICENCE.id} licence</a>, copyright {LICENCE.year} {LICENCE.holder}. You can read, run, change and redistribute it under those terms. Third-party packages keep their own licences.</p>
         <ul>
-          <li>Each release includes <a href={assetUrl('THIRD_PARTY_NOTICES.txt')}><code>THIRD_PARTY_NOTICES.txt</code></a> with the licence text of every third-party package that ships, and a <a href={assetUrl(`reboundops-${CURRENT.version}.sbom.json`)}>software bill of materials</a>.</li>
           <li>The release audit checks licences against an allow-list, scans for secrets and machine-specific paths, and runs <code>npm audit</code>. The v{CURRENT.version} runtime had no known advisories when it was released.</li>
-          <li>The release archive is built in CI and published with SHA-256 checksums.</li>
+          <li>See the <a href={docUrl('docs/RELEASE_READINESS.md')}>release verification notes</a>.</li>
           <li><a href={docUrl('docs/PROVENANCE.md')}>Provenance notes</a> describe how the code was written. They do not claim to prove legal originality.</li>
         </ul>
         <p><a class="btn btn-ghost" href={REPO_URL}>Browse the repository <span class="arrow" aria-hidden="true">→</span></a></p>

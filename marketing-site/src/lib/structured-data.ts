@@ -1,5 +1,5 @@
 /** schema.org JSON-LD. No ratings, reviews or counts: none exist. */
-import { CURRENT, REPO_URL, assetUrl } from '../data/product';
+import { CURRENT, REPO_URL, SOURCE_ZIP } from '../data/product';
 import { absolute } from './site';
 
 export function softwareApplication(site: URL | undefined): Record<string, unknown> {
@@ -15,7 +15,7 @@ export function softwareApplication(site: URL | undefined): Record<string, unkno
     softwareVersion: CURRENT.version,
     datePublished: CURRENT.date,
     releaseNotes: CURRENT.releaseUrl,
-    downloadUrl: assetUrl(`reboundops-${CURRENT.version}.tar.gz`),
+    downloadUrl: SOURCE_ZIP,
     license: 'https://opensource.org/licenses/MIT',
     isAccessibleForFree: true,
     sameAs: [REPO_URL],

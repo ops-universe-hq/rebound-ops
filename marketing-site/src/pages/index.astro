@@ -6,7 +6,7 @@ import Playground from '../components/Playground.astro';
 import FaqList from '../components/FaqList.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 import { href, absolute } from '../lib/site';
-import { CURRENT, FAQS, REPO_URL, LICENCE, assetUrl } from '../data/product';
+import { FAQS, REPO_URL, LICENCE } from '../data/product';
 import { softwareApplication, organizationLd } from '../lib/structured-data';
 
 const site = Astro.site;
@@ -49,7 +49,7 @@ const jsonLd = [softwareApplication(site), organizationLd(site), { '@context': '
 
   <StoryScroll />
 
-  <section class="section-lg" aria-labelledby="try-title">
+  <section id="sample-job-review" class="section-lg" aria-labelledby="try-title">
     <div class="wrap-wide">
       <div class="section-head" data-reveal>
         <p class="eyebrow">Try it here</p>
@@ -84,25 +84,14 @@ const jsonLd = [softwareApplication(site), organizationLd(site), { '@context': '
       <div class="oss-card" data-reveal>
         <p class="eyebrow">Open source</p>
         <h2 id="oss-title">Read it, build it, check it.</h2>
-        <p>ReboundOps is {LICENCE.id}-licensed. Each release ships with checksums, a software bill of materials and the licences of every third-party package it includes.</p>
-        <ul class="assets" role="list">
-          {CURRENT.assets.map((a) => (
-            <li><a href={assetUrl(a.name)}><code>{a.name}</code></a><span class="muted small">{a.what}</span></li>
-          ))}
-        </ul>
+        <p>ReboundOps is {LICENCE.id}-licensed. Explore the code and build the app locally with Node.js.</p>
         <a class="btn btn-ghost" href={REPO_URL}>View the source on GitHub <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="install" data-reveal style="--i:1">
-        <p class="eyebrow">Install in three commands</p>
+        <p class="eyebrow">Build from source</p>
         <h2 class="install-h">Needs Node.js 24 and a terminal.</h2>
         <CodeBlock
-          label="Install and start ReboundOps from the release archive"
-          lines={[
-            '# after downloading and checking the archive',
-            `tar -xzf reboundops-${CURRENT.version}.tar.gz && cd reboundops-${CURRENT.version}`,
-            'npm ci --omit=dev --omit=optional --ignore-scripts',
-            'npm start',
-          ]}
+          label="Install and start ReboundOps from source" lines={[`git clone ${REPO_URL}.git`, 'cd rebound-ops', 'npm ci', 'npm run build', 'npm start']}
         />
         <p class="small muted">Then open <code>http://127.0.0.1:4175</code>. There is no native installer yet; ReboundOps runs as a local Node.js service in your browser.</p>
         <div class="cluster">

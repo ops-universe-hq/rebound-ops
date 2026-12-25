@@ -3,8 +3,8 @@
  * Do not add numbers that are not in the repository or the public release notes.
  */
 
-export const REPO_URL = 'https://github.com/AnkitParekh007/rebound-ops';
-export const RELEASES_URL = `${REPO_URL}/releases`;
+export const REPO_URL = 'https://github.com/ops-universe-hq/rebound-ops';
+export const RELEASES_URL = `${REPO_URL}/blob/main/CHANGELOG.md`;
 
 export const CURRENT = {
   version: '0.2.0',
@@ -12,16 +12,10 @@ export const CURRENT = {
   commit: '4e930db',
   date: '2026-11-18',
   channel: 'pre-release',
-  releaseUrl: `${REPO_URL}/releases/tag/v0.2.0`,
-  assets: [
-    { name: 'reboundops-0.2.0.tar.gz', bytes: 428_601, what: 'Source with the prebuilt web app' },
-    { name: 'SHA256SUMS', bytes: 273, what: 'Checksums for every file' },
-    { name: 'THIRD_PARTY_NOTICES.txt', bytes: 121_575, what: 'Licences of shipped third-party packages' },
-    { name: 'reboundops-0.2.0.sbom.json', bytes: 15_310, what: 'Software bill of materials' },
-  ],
+  releaseUrl: `${REPO_URL}/blob/main/CHANGELOG.md`,
 } as const;
 
-export const assetUrl = (name: string) => `${REPO_URL}/releases/download/${CURRENT.tag}/${name}`;
+export const SOURCE_ZIP = `${REPO_URL}/archive/refs/heads/main.zip`;
 export const docUrl = (path: string) => `${REPO_URL}/blob/main/${path}`;
 
 export const LICENCE = { id: 'MIT', holder: 'Ankit Parekh', year: 2026 } as const;
@@ -235,7 +229,7 @@ export const RELEASES: Release[] = [
     commit: '4e930db',
     date: '2026-11-18',
     channel: 'Pre-release',
-    url: `${REPO_URL}/releases/tag/v0.2.0`,
+    url: `${REPO_URL}/blob/main/CHANGELOG.md`,
     summary: 'PDF import, Discover, a new fit rubric, protected backups and in-app restore, deeper tracking, and optional local AI assistance.',
     sections: [
       {
@@ -276,7 +270,7 @@ export const RELEASES: Release[] = [
     commit: 'd47d3a3',
     date: '2026-11-18',
     channel: 'Pre-release',
-    url: `${REPO_URL}/releases/tag/v0.1.0`,
+    url: `${REPO_URL}/blob/main/CHANGELOG.md`,
     summary: 'The first pre-release: the complete local journey from onboarding to follow-up, with or without AI.',
     sections: [
       {
@@ -335,7 +329,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'Is there a Mac app or Windows installer?',
-    a: 'No. Version 0.2.0 is a Node.js package: you download a source archive with a prebuilt web app, install its libraries with npm, and open it in your browser at 127.0.0.1. There is no desktop wrapper and no native installer.',
+    a: 'No. Build the web app from source using Node.js 24 or newer, then run npm start and open the local address in your browser.',
     home: true,
   },
   {
