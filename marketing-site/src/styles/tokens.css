@@ -1,0 +1,183 @@
+/*
+ * ReboundOps marketing design tokens.
+ * Palette ("night court"): cool paper neutrals, blue-black surfaces, a mint signal for the main
+ * call to action, an electric-blue accent and a teal for verified evidence. Contrast pairs used for text are checked in tests/unit/contrast.test.mjs.
+ */
+:root {
+  /* ---- type ---- */
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --step--2: 0.75rem;
+  --step--1: 0.875rem;
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
+  --step-2: clamp(1.4rem, 1.25rem + 0.7vw, 1.75rem);
+  --step-3: clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem);
+  --step-4: clamp(2.2rem, 1.6rem + 2.8vw, 3.75rem);
+  --step-5: clamp(2.6rem, 1.6rem + 4.6vw, 5.25rem);
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-body: 1.6;
+  --tracking-display: -0.025em;
+  --tracking-caps: 0.08em;
+
+  /* ---- space (4px base, fluid at the large end) ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  --space-2xl: clamp(3.5rem, 2.6rem + 4vw, 6rem);
+  --space-3xl: clamp(5rem, 3.5rem + 6vw, 9rem);
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --measure: 66ch;
+  --page-max: 1240px;
+  --page-wide: 1440px;
+
+  /* ---- radii ---- */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 36px;
+  --r-pill: 999px;
+
+  /* ---- motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-instant: 90ms;
+  --dur-quick: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 480ms;
+  --dur-story: 900ms;
+  --stagger: 70ms;
+
+  /* ---- fixed stage palette (dark in both themes) ---- */
+  --stage-bg: #090d16;
+  --stage-surface: #111725;
+  --stage-surface-2: #1a2234;
+  --stage-line: #2b3549;
+  --stage-ink: #eef2f8;
+  --stage-ink-2: #b5c0d2;
+  --stage-ember: #6f93ff;
+  --stage-lime: #3ff0a6;
+  --stage-tide: #6fd6dc;
+  --stage-amber: #f6c35b;
+  --stage-rose: #ff8fb8;
+
+  color-scheme: light;
+  --bg: #f3f5f8;
+  --bg-sunk: #e8ecf2;
+  --surface: #ffffff;
+  --surface-2: #eef1f6;
+  --ink: #0d1320;
+  --ink-2: #39445a;
+  --ink-3: #56627a;
+  --line: #d6dce6;
+  --line-strong: #b2bccb;
+  --accent: #2448d8;
+  --accent-ink: #1f3fbf;
+  --accent-soft: #e0e7fd;
+  --signal: #7ef2c0;
+  --signal-ink: #0d1320;
+  --tide: #0a6b70;
+  --tide-soft: #d2eff0;
+  --ok: #13704a;
+  --ok-soft: #d6f2e2;
+  --warn: #8a5300;
+  --warn-soft: #fbecc9;
+  --bad: #b0213a;
+  --bad-soft: #fadbe0;
+  --focus: #2448d8;
+  --btn-bg: #0d1320;
+  --btn-ink: #ffffff;
+  --shadow-1: 0 1px 2px rgb(15 25 45 / 0.06), 0 1px 1px rgb(15 25 45 / 0.04);
+  --shadow-2: 0 6px 18px -6px rgb(15 25 45 / 0.16), 0 2px 4px rgb(15 25 45 / 0.06);
+  --shadow-3: 0 24px 60px -18px rgb(10 20 40 / 0.3), 0 8px 18px -10px rgb(10 20 40 / 0.18);
+  --grain-opacity: 0.35;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #080c14;
+    --bg-sunk: #05080e;
+    --surface: #10151f;
+    --surface-2: #171d2a;
+    --ink: #eef2f8;
+    --ink-2: #b9c3d3;
+    --ink-3: #8f9bb0;
+    --line: #263042;
+    --line-strong: #3a465c;
+    --accent: #6f93ff;
+    --accent-ink: #9db4ff;
+    --accent-soft: #16224a;
+    --signal: #3ff0a6;
+    --signal-ink: #05080e;
+    --tide: #6fd6dc;
+    --tide-soft: #0f2b30;
+    --ok: #6fe0a0;
+    --ok-soft: #10291c;
+    --warn: #f3b54d;
+    --warn-soft: #34260d;
+    --bad: #ff8597;
+    --bad-soft: #3a1720;
+    --focus: #8fb0ff;
+    --btn-bg: #3ff0a6;
+    --btn-ink: #05080e;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2: 0 8px 22px -8px rgb(0 0 0 / 0.6);
+    --shadow-3: 0 30px 70px -20px rgb(0 0 0 / 0.75);
+    --grain-opacity: 0.2;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #080c14;
+  --bg-sunk: #05080e;
+  --surface: #10151f;
+  --surface-2: #171d2a;
+  --ink: #eef2f8;
+  --ink-2: #b9c3d3;
+  --ink-3: #8f9bb0;
+  --line: #263042;
+  --line-strong: #3a465c;
+  --accent: #6f93ff;
+  --accent-ink: #9db4ff;
+  --accent-soft: #16224a;
+  --signal: #3ff0a6;
+  --signal-ink: #05080e;
+  --tide: #6fd6dc;
+  --tide-soft: #0f2b30;
+  --ok: #6fe0a0;
+  --ok-soft: #10291c;
+  --warn: #f3b54d;
+  --warn-soft: #34260d;
+  --bad: #ff8597;
+  --bad-soft: #3a1720;
+  --focus: #8fb0ff;
+  --btn-bg: #3ff0a6;
+  --btn-ink: #05080e;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 8px 22px -8px rgb(0 0 0 / 0.6);
+  --shadow-3: 0 30px 70px -20px rgb(0 0 0 / 0.75);
+  --grain-opacity: 0.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 1ms;
+    --dur-quick: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+    --dur-story: 1ms;
+    --stagger: 0ms;
+  }
+}
