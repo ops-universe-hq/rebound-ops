@@ -29,7 +29,19 @@ Job searching produces a lot of scattered, personal data: postings, tailored res
 
 ## Screenshots
 
-Screenshots are not in the repository yet. They will be captured from the app running on **fictional fixture data only** (for example `tests/fixtures/resumes/jordan-fictional.txt`), saved under `docs/assets/screenshots/`, and shown here in light and dark themes. Planned views: Overview, Job intake with evidence, Assessment, Documents, and Tracker. See [ROADMAP.md](ROADMAP.md).
+Captured from the app running locally on fictional fixture data only (`tests/fixtures/resumes/jordan-fictional.txt` and `tests/fixtures/jobs/labelled.txt`).
+
+| Overview | Overview (dark) |
+| --- | --- |
+| ![Overview with pipeline counts, reminders and outcomes](docs/assets/screenshots/overview.png) | ![Overview in the dark theme](docs/assets/screenshots/overview-dark.png) |
+
+| Job intake with evidence | Assessment |
+| --- | --- |
+| ![Job intake showing each field with the text it came from](docs/assets/screenshots/job-intake.png) | ![Fit and eligibility assessment with the criteria it could not score](docs/assets/screenshots/assessment.png) |
+
+| Documents | Tracker |
+| --- | --- |
+| ![Tailored resume and cover letter drafts for review](docs/assets/screenshots/documents.png) | ![Tracker list of saved applications](docs/assets/screenshots/tracker.png) |
 
 ## Features
 
